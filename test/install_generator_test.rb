@@ -9,7 +9,7 @@ class InstallGeneratorTest < Rails::Generators::TestCase
     prepare_destination
   end
 
-  def test_generates_installation_files
+  test "install generator creates page title locale file" do
     run_generator
     assert_file "config/locales/page_title.en.yml"
   end

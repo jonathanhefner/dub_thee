@@ -38,60 +38,60 @@ class PageTitleHelperTest < ActionDispatch::IntegrationTest
     @post_id = Post.pluck(:id).first
   end
 
-  def test_index_action_page_title
+  test "index action page title" do
     assert_page_title_i18n("posts.index") do
       get posts_path
     end
   end
 
-  def test_show_action_page_title
+  test "show action page title" do
     assert_page_title_i18n("posts.show") do
       get post_path(@post_id)
     end
   end
 
-  def test_new_action_page_title
+  test "new action page title" do
     assert_page_title_i18n("posts.new") do
       get new_post_path
     end
   end
 
-  def test_create_action_page_title
+  test "create action page title uses new action title" do
     assert_page_title_i18n("posts.new") do
       post posts_path, params: { post: { title: "" } }
     end
   end
 
-  def test_edit_action_page_title
+  test "edit action page title" do
     assert_page_title_i18n("posts.edit") do
       get edit_post_path(@post_id)
     end
   end
 
-  def test_update_action_page_title
+  test "update action page title uses edit action title" do
     assert_page_title_i18n("posts.edit") do
       put post_path(@post_id), params: { post: { title: "" } }
     end
   end
 
-  def test_destroy_action_page_title
+  test "destroy action page title uses show action title" do
     assert_page_title_i18n("posts.show") do
       delete post_path(@post_id)
     end
   end
 
-  def test_namespaced_controller_page_title
+  test "namespaced controller page title" do
     assert_page_title_i18n("namespaced.things.index") do
       get namespaced_things_path
     end
   end
 
-  def test_page_title_is_memoized
+  test "page_title is memoized" do
     get posts_path
     assert_match "page_title is memoized", response.body
   end
 
-  def test_page_title_can_be_overridden
+  test "@page_title overrides I18n lookup" do
     get posts_path
     assert_match "@page_title can be overridden", response.body
   end
