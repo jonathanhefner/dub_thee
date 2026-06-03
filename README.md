@@ -30,7 +30,7 @@ The "app/views/home/index.html.erb" view will automatically be titled
 
 The `page_title` helper fetches the title via `I18n.t`, using the
 controller name and action name to make up the translation key.  Any
-action name is allowed, however "create", "update", and "delete" are
+action name is allowed, however "create", "update", and "destroy" are
 special-cased to instead fetch the titles of their render-on-failure
 counterparts: "new", "edit", and "show", respectively.
 
